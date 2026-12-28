@@ -152,7 +152,7 @@ wss.on('connection', ws => {
       if (k === 'c' && m[1] === 'act') return SIM.act(p);
       if (k === 'c' && m[1] === 'dash') return SIM.dash(p);
       if (k === 'c' && m[1] === 'buy') { const s = SIM.SHOP.find(s => s.id === m[2]); if (s) { if (m[3] == null) SIM.buy(p, s); else SIM.buy(p, s, num(m[3], -1500, 1500), num(m[4], -1500, 1500)); } return; }
-      if (k === 'o') { const q = G.P[m[2]]; p.stance = m[1] ? 1 : 0; p.rnd = !!m[3]; if (q && q !== p && q.alive) p.tg = q.id; return; }
+      if (k === 'o') { const q = G.P[m[2]]; p.stance = m[1] === 2 ? 2 : m[1] ? 1 : 0; p.rnd = !!m[3]; if (q && q !== p && q.alive) p.tg = q.id; return; }
     }
     if (k === 'leave') return bye(true);
     if (k === 'ready' && !G && !room.prep) { u.rdy = !u.rdy; tell(room); return check(room); }

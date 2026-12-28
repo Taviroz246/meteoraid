@@ -1,5 +1,5 @@
 // Network first, so updates show up right away. The cache is the offline fallback.
-const VERSION = '0.23.0', CACHE = 'meteoraid-' + VERSION;
+const VERSION = '0.24.0', CACHE = 'meteoraid-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('meteoraid-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
